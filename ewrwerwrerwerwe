@@ -1,0 +1,55 @@
+
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
+local Window = Library.CreateLib("Smilley", "RJTheme3")
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local i = 0
+
+local Tab = Window:NewTab("Main")
+
+-- Подсекция
+local Section = Tab:NewSection("LocalPlayer")
+
+Section:NewSlider("Speed Hack", "Adding Speed To Your Humanoid", 200, 0, function(s) -- 200 (Макс. значение) | 0 (Мин. значение)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+Section:NewButton("Kill Bosses","Killing for 1 Second (Have BYpass)", function()
+for i,d in pairs(game.Workspace:GetDescendants()) do
+    if d.ClassName == 'Humanoid' and d.Parent.Name ~= game.Players.LocalPlayer.Name then
+        d.Health = 0
+    end
+end
+end)
+
+Section:NewToggle("GodMode", "God Mode (Noclip)", function(state)
+    if state then
+        for _, part in pairs(character:GetChildren()) do
+    if part:IsA("BasePart") then
+        part.CanTouch = false
+    end
+end    
+
+    else
+        for _, part in pairs(character:GetChildren()) do
+    if part:IsA("BasePart") then
+        part.CanTouch = true
+    end
+end    
+end
+end)
+
+Section:NewToggle("No Attacks", "God Mode (Noclip)", function(state)
+    if state then
+player.PlayerGui.Handler.Disabled = true
+    else
+player.PlayerGui.Handler.Disabled = false
+	end
+end)
+
+
+
+
+
+
